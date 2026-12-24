@@ -46,8 +46,8 @@ def construire_pipeline() -> Pipeline:
     """Vectoriseur et modèle dans un seul objet : la même transformation
     s'applique forcément à l'entraînement et en production."""
     return Pipeline([
-        ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_features=2500, sublinear_tf=True)),
-        ("clf", LogisticRegression(C=0.8, max_iter=1500, class_weight="balanced", random_state=GRAINE)),
+        ("tfidf", TfidfVectorizer(ngram_range=(1, 3), min_df=1, max_features=5000, sublinear_tf=True)),
+        ("clf", LogisticRegression(C=1.5, max_iter=1500, class_weight="balanced", random_state=GRAINE)),
     ])
 
 

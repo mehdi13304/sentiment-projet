@@ -40,10 +40,14 @@ def test_espaces_refuses(session):
     assert not r.ok and r.message == client.REFUS
 
 
-def test_modele_non_charge(session, monkeypatch):
-    monkeypatch.setattr(session.app.state, "classifier", None)
-    assert client.sante(session).message == client.SANS_MODELE
-    assert client.predire(session, "Très bien").message == client.SANS_MODELE
+def test_modele_non_charge(session):
+    ancien = session.app.state.classifier
+    session.app.state.classifier = None
+    try:
+        assert client.sante(session).message == client.SANS_MODELE
+        assert client.predire(session, "Très bien").message == client.SANS_MODELE
+    finally:
+        session.app.state.classifier = ancien
 
 
 def test_api_injoignable():
